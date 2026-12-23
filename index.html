@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123b5d">
+  <meta name="description" content="Offline LTS FTTH fieldwork documentation">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>LTS Fieldwork</title>
+</head>
+<body>
+<header class="top">
+  <div class="brand">LTS <span>Fieldwork</span></div>
+  <div id="saveState" class="save-state">Offline-ready app</div>
+</header>
+
+<main>
+  <section class="panel">
+    <h1>Daily Field Report</h1>
+    <p class="hint">Your entries and photos are saved on this phone in this browser. Keep this app installed and do not clear Chrome app data.</p>
+    <div class="grid">
+      <label>Project<input id="project" value="YAS FTTH"></label>
+      <label>Date<input id="reportDate" type="date"></label>
+      <label>Site ID<input id="siteId" placeholder="Enter Site ID"></label>
+      <label>Site name<input id="siteName" placeholder="Enter Site Name"></label>
+      <label>Location<input id="location" placeholder="Enter location"></label>
+      <label>Technician<input id="technician" placeholder="Technician name"></label>
+      <label>Supervisor<input id="supervisor" placeholder="Supervisor name"></label>
+      <label>Arrival time<input id="arrivalTime" type="time"></label>
+      <label>Departure time<input id="departureTime" type="time"></label>
+    </div>
+    <label>Activities
+      <textarea id="activities" placeholder="Example: Hub box inspection, ISDP QR scanning, OPM power testing..."></textarea>
+    </label>
+  </section>
+
+  <section class="panel">
+    <h2>1. Site Arrival Photos</h2>
+    <p class="hint">Select Timestamp Camera arrival photos. Original image files are stored without resizing.</p>
+    <input id="arrivalPhotos" type="file" accept="image/*" capture="environment" multiple>
+    <div id="arrivalPreview" class="thumbs"></div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head">
+      <div><h2>2. Hub Box Records</h2><p class="hint">Complete one Leg at a time: Leg 1 → Leg 2 → Leg 3 → Leg 4.</p></div>
+      <button id="addHub" class="secondary">+ Add Hub Box</button>
+    </div>
+    <div class="grid">
+      <label>Current Hub Box<input id="hubName" value="H1" placeholder="H1"></label>
+      <label>Hub location / reference<input id="hubLocation" placeholder="Enter hub location"></label>
+    </div>
+    <div class="legbar">
+      <button id="prevLeg" class="secondary">← Previous</button>
+      <strong id="legTitle">Leg 1 of 4</strong>
+      <button id="nextLeg" class="secondary">Next Leg →</button>
+    </div>
+    <div class="grid">
+      <label>Leg name<input id="legName" value="Leg 1"></label>
+      <label>Number of Subboxes
+        <select id="subCount"><option>2</option><option>3</option><option selected>4</option></select>
+      </label>
+    </div>
+    <div id="subboxList"></div>
+    <div class="actions">
+      <button id="saveLeg">Save This Leg</button>
+      <button id="finishHub" class="secondary">Finish Hub / Add Next Hub</button>
+    </div>
+    <p id="hubStatus" class="hint"></p>
+  </section>
+
+  <section class="panel">
+    <h2>3. Other Activities and Photos</h2>
+    <label>Other activity details<textarea id="otherDetails" placeholder="Describe any additional work"></textarea></label>
+    <input id="otherPhotos" type="file" accept="image/*" capture="environment" multiple>
+    <div id="otherPreview" class="thumbs"></div>
+  </section>
+
+  <section class="panel">
+    <h2>4. Work Summary</h2>
+    <label>Completed work<textarea id="completed" placeholder="Work completed"></textarea></label>
+    <label>Challenges<textarea id="challenges" placeholder="Challenges encountered"></textarea></label>
+    <label>Recommendations<textarea id="recommendations" placeholder="Recommendations"></textarea></label>
+    <label>Pending activities<textarea id="pending" placeholder="Pending work"></textarea></label>
+    <label>Supervisor remarks<textarea id="remarks" placeholder="Supervisor remarks"></textarea></label>
+  </section>
+
+  <section class="panel">
+    <h2>5. Site Departure Photos</h2>
+    <p class="hint">Include site departure and tools-return evidence where required.</p>
+    <input id="departurePhotos" type="file" accept="image/*" capture="environment" multiple>
+    <div id="departurePreview" class="thumbs"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Save and Export</h2>
+    <div class="actions">
+      <button id="saveReport">Save Report on This Phone</button>
+      <button id="makePdf" class="secondary">Create / Print PDF</button>
+      <button id="newReport" class="danger">New Report</button>
+    </div>
+    <p id="message" role="status" class="hint"></p>
+  </section>
+</main>
+
+<section id="printArea" aria-hidden="true"></section>
+<script src="app.js"></script>
+</body>
+</html>

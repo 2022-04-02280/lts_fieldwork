@@ -1,0 +1,11 @@
+{
+  "name": "LTS Fieldwork",
+  "short_name": "LTS Field",
+  "description": "Offline FTTH fieldwork reporting",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef3f7",
+  "theme_color": "#123b5d",
+  "orientation": "portrait"
+}
